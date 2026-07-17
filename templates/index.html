@@ -1,0 +1,79 @@
+
+
+
+
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<div class="hero">
+
+<h1>
+Welcome to Chess Blog ♟
+</h1>
+
+
+<p>
+Learn chess strategies, openings and famous games.
+</p>
+
+
+</div>
+
+
+
+<h2 class="mt-4">
+Latest Chess Posts
+</h2>
+
+
+
+{% for post in posts %}
+
+<div class="card mt-3">
+
+<div class="card-body">
+
+
+<h4>
+{{post.title}}
+</h4>
+
+
+<p>
+{{post.content}}
+</p>
+
+
+<small>
+Author: {{post.author}}
+</small>
+
+
+</div>
+
+</div>
+
+
+{% else %}
+
+<p>
+No posts yet.
+</p>
+
+
+{% endfor %}
+
+<div style="text-align:center; margin-top:50px;">
+    <a href="https://www.tbceducation.ge/" target="_blank">
+        <img src="/static/images/tbc-logo.png" width="150" alt="TBC Logo">
+    </a>
+</div>
+
+{% endblock %}
+
+
+
+

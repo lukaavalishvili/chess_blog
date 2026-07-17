@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+
+
+{% block content %}
+
+
+<h1>
+Chess Posts
+</h1>
+
+
+
+{% if current_user.is_authenticated %}
+
+
+<form method="POST">
+
+
+{{form.hidden_tag()}}
+
+
+<div class="mb-3">
+
+{{form.title.label}}
+
+{{form.title(class="form-control")}}
+
+</div>
+
+
+
+<div class="mb-3">
+
+{{form.content.label}}
+
+{{form.content(class="form-control")}}
+
+</div>
+
+
+
+{{form.submit(class="btn btn-success")}}
+
+
+</form>
+
+
+{% else %}
+
+
+<div class="alert alert-info">
+
+Login to add posts.
+
+</div>
+
+
+{% endif %}
+
+
+
+
+<hr>
+
+
+
+{% for post in posts %}
+
+
+<div class="card mt-3">
+
+
+<div class="card-body">
+
+
+<h3>
+{{post.title}}
+</h3>
+
+
+<p>
+{{post.content}}
+</p>
+
+
+<p>
+Created by:
+<b>
+{{post.author}}
+</b>
+</p>
+
+
+{% if current_user.is_authenticated and current_user.is_admin %}
+
+
+<button class="btn btn-danger">
+Delete
+</button>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+{% endblock %}
